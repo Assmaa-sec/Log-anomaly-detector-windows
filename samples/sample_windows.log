@@ -1,0 +1,112 @@
+# Windows Event Log - Sample Security Log
+# Format: TIMESTAMP  EventID  SourceIP  Username  Description
+# ---------------------------------------------------------------
+
+# --- Normal morning logins (business hours, known IPs) ---
+2024-03-01 08:05:12  4624  192.168.1.10  jsmith     Successful logon
+2024-03-01 08:12:44  4624  192.168.1.11  mjones     Successful logon
+2024-03-01 08:15:03  4624  192.168.1.12  bwilliams  Successful logon
+2024-03-01 08:22:17  4624  192.168.1.13  agarcia    Successful logon
+2024-03-01 08:30:55  4624  192.168.1.14  tlee       Successful logon
+2024-03-01 09:00:00  4624  192.168.1.10  jsmith     Successful logon - workstation unlock
+2024-03-01 09:15:22  4624  192.168.1.11  mjones     Successful logon - workstation unlock
+2024-03-01 09:30:00  4672  192.168.1.10  jsmith     Special privileges assigned to new logon
+2024-03-01 10:00:00  4624  192.168.1.15  khansen    Successful logon
+2024-03-01 10:05:00  4624  192.168.1.16  pclark     Successful logon
+2024-03-01 10:10:00  4624  192.168.1.17  rwilson    Successful logon
+2024-03-01 10:20:00  4624  192.168.1.18  lmartinez  Successful logon
+2024-03-01 11:00:00  4625  192.168.1.20  unknown    Failed logon - bad password
+2024-03-01 11:30:00  4625  192.168.1.20  unknown    Failed logon - bad password
+2024-03-01 12:00:00  4624  192.168.1.10  jsmith     Successful logon - lunch return
+2024-03-01 13:00:00  4624  192.168.1.11  mjones     Successful logon
+2024-03-01 14:00:00  4624  192.168.1.12  bwilliams  Successful logon
+2024-03-01 15:00:00  4624  192.168.1.13  agarcia    Successful logon
+2024-03-01 16:00:00  4624  192.168.1.14  tlee       Successful logon
+2024-03-01 17:00:00  4624  192.168.1.15  khansen    Successful logon
+2024-03-01 17:30:00  4624  192.168.1.16  pclark     Successful logon
+
+# ============================================================
+# ANOMALY 1: BRUTE FORCE ATTACK
+# 8 failed logins from 10.0.0.55 within 10 minutes targeting admin
+# ============================================================
+2024-03-01 22:01:00  4625  10.0.0.55  administrator  Failed logon - invalid credentials
+2024-03-01 22:02:30  4625  10.0.0.55  administrator  Failed logon - invalid credentials
+2024-03-01 22:03:45  4625  10.0.0.55  administrator  Failed logon - invalid credentials
+2024-03-01 22:05:00  4625  10.0.0.55  administrator  Failed logon - invalid credentials
+2024-03-01 22:06:15  4625  10.0.0.55  administrator  Failed logon - invalid credentials
+2024-03-01 22:07:30  4625  10.0.0.55  administrator  Failed logon - invalid credentials
+2024-03-01 22:08:00  4625  10.0.0.55  administrator  Failed logon - invalid credentials
+2024-03-01 22:09:00  4625  10.0.0.55  administrator  Failed logon - invalid credentials
+
+# ============================================================
+# ANOMALY 2: OFF-HOURS LOGIN
+# Successful login at 02:30 on a Saturday (weekend)
+# ============================================================
+2024-03-02 02:30:00  4624  10.0.0.55  administrator  Successful logon - WEEKEND NIGHT
+
+# ============================================================
+# ANOMALY 3: PRIVILEGE ESCALATION
+# 4 privilege-related events clustered within 3 minutes
+# ============================================================
+2024-03-02 02:31:00  4672  10.0.0.55  administrator  Special privileges assigned
+2024-03-02 02:32:15  4728  10.0.0.55  administrator  User added to security-enabled global group
+2024-03-02 02:33:00  4732  10.0.0.55  administrator  User added to security-enabled local group
+2024-03-02 02:33:45  4672  10.0.0.55  administrator  Special privileges assigned again
+
+# ============================================================
+# ANOMALY 4: VOLUME SPIKE
+# 40 failed logins in 4 minutes from a small botnet (5 rotating IPs)
+# Normal baseline: ~2 failed logins per event type → 40 is a clear spike
+# ============================================================
+2024-03-04 10:00:00  4625  172.16.0.1  svc_account  Failed logon - botnet
+2024-03-04 10:00:05  4625  172.16.0.2  svc_account  Failed logon - botnet
+2024-03-04 10:00:10  4625  172.16.0.3  svc_account  Failed logon - botnet
+2024-03-04 10:00:15  4625  172.16.0.4  svc_account  Failed logon - botnet
+2024-03-04 10:00:20  4625  172.16.0.5  svc_account  Failed logon - botnet
+2024-03-04 10:00:25  4625  172.16.0.1  svc_account  Failed logon - botnet
+2024-03-04 10:00:30  4625  172.16.0.2  svc_account  Failed logon - botnet
+2024-03-04 10:00:35  4625  172.16.0.3  svc_account  Failed logon - botnet
+2024-03-04 10:00:40  4625  172.16.0.4  svc_account  Failed logon - botnet
+2024-03-04 10:00:45  4625  172.16.0.5  svc_account  Failed logon - botnet
+2024-03-04 10:01:00  4625  172.16.0.1  svc_account  Failed logon - botnet
+2024-03-04 10:01:05  4625  172.16.0.2  svc_account  Failed logon - botnet
+2024-03-04 10:01:10  4625  172.16.0.3  svc_account  Failed logon - botnet
+2024-03-04 10:01:15  4625  172.16.0.4  svc_account  Failed logon - botnet
+2024-03-04 10:01:20  4625  172.16.0.5  svc_account  Failed logon - botnet
+2024-03-04 10:01:25  4625  172.16.0.1  svc_account  Failed logon - botnet
+2024-03-04 10:01:30  4625  172.16.0.2  svc_account  Failed logon - botnet
+2024-03-04 10:01:35  4625  172.16.0.3  svc_account  Failed logon - botnet
+2024-03-04 10:01:40  4625  172.16.0.4  svc_account  Failed logon - botnet
+2024-03-04 10:01:45  4625  172.16.0.5  svc_account  Failed logon - botnet
+2024-03-04 10:02:00  4625  172.16.0.1  svc_account  Failed logon - botnet
+2024-03-04 10:02:05  4625  172.16.0.2  svc_account  Failed logon - botnet
+2024-03-04 10:02:10  4625  172.16.0.3  svc_account  Failed logon - botnet
+2024-03-04 10:02:15  4625  172.16.0.4  svc_account  Failed logon - botnet
+2024-03-04 10:02:20  4625  172.16.0.5  svc_account  Failed logon - botnet
+2024-03-04 10:02:25  4625  172.16.0.1  svc_account  Failed logon - botnet
+2024-03-04 10:02:30  4625  172.16.0.2  svc_account  Failed logon - botnet
+2024-03-04 10:02:35  4625  172.16.0.3  svc_account  Failed logon - botnet
+2024-03-04 10:02:40  4625  172.16.0.4  svc_account  Failed logon - botnet
+2024-03-04 10:02:45  4625  172.16.0.5  svc_account  Failed logon - botnet
+2024-03-04 10:03:00  4625  172.16.0.1  svc_account  Failed logon - botnet
+2024-03-04 10:03:05  4625  172.16.0.2  svc_account  Failed logon - botnet
+2024-03-04 10:03:10  4625  172.16.0.3  svc_account  Failed logon - botnet
+2024-03-04 10:03:15  4625  172.16.0.4  svc_account  Failed logon - botnet
+2024-03-04 10:03:20  4625  172.16.0.5  svc_account  Failed logon - botnet
+2024-03-04 10:03:25  4625  172.16.0.1  svc_account  Failed logon - botnet
+2024-03-04 10:03:30  4625  172.16.0.2  svc_account  Failed logon - botnet
+2024-03-04 10:03:35  4625  172.16.0.3  svc_account  Failed logon - botnet
+2024-03-04 10:03:40  4625  172.16.0.4  svc_account  Failed logon - botnet
+2024-03-04 10:03:45  4625  172.16.0.5  svc_account  Failed logon - botnet
+
+# ============================================================
+# ANOMALY 5: NEW IP DETECTION
+# 203.0.113.77 never appeared during the baseline period;
+# first seen long after the 20% baseline window closes
+# ============================================================
+2024-03-05 09:00:00  4624  192.168.1.10  jsmith     Normal login resuming
+2024-03-05 09:05:00  4624  192.168.1.11  mjones     Normal login
+2024-03-05 09:10:00  4624  192.168.1.12  bwilliams  Normal login
+2024-03-05 14:00:00  4624  203.0.113.77  extern_user  Successful logon from new external IP
+2024-03-05 14:05:00  4625  203.0.113.77  extern_user  Failed logon from new external IP
+2024-03-05 14:10:00  4672  203.0.113.77  extern_user  Privilege use from new external IP
